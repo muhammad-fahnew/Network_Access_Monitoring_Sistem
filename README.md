@@ -23,7 +23,7 @@ mengikuti keputusan tim dan environment praktikum.
 
 ## Struktur awal
 
-```text
+```bash
 .
 ├── docs/
 │   └── M05_Repository-Evidence.md
