@@ -1,1 +1,6 @@
-Status monitoring: versi brance persiapan conflict
+Status monitoring: versi anggota A dan B telah digabungkan.
+
+Keterangan:
+- Perubahan anggota A tetap dipertahankan.
+- Perubahan anggota B tetap dipertahankan.
+- Konflik berhasil diselesaikan melalui GitHub.
