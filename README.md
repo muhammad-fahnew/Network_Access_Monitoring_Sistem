@@ -23,7 +23,7 @@ mengikuti keputusan tim dan environment praktikum.
 
 ## Struktur awal
 
-``text
+```text
 .
 ├── docs/
 │   └── M05_Repository-Evidence.md
