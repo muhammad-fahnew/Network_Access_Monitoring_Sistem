@@ -1,52 +1,46 @@
-# Node.js
+
+# =================================
+# NODE.JS DEPENDENCIES
+# =================================
 node_modules/
 dist/
 coverage/
 npm-debug.log*
 
-# Local configuration and secrets
+# =================================
+# ENVIRONMENT VARIABLES & SECRETS
+# =================================
 .env
 .env.*
 !.env.example
 
-# Local databases and logs
+# =================================
+# DATABASE & LOCAL DATA
+# =================================
 *.db
 *.sqlite
 *.sqlite3
-*.log
 
-# Editor and operating-system files
-.vscode/
-.idea/
-Thumbs.db
-Desktop.ini
-
-
-# Environment variables / secrets
-.env
-.env.*
-!.env.example
-
-# Node.js dependencies
-node_modules/
-
-# Database
-data/*.db
-data/*.sqlite
-data/*.sqlite3
-
-# Logs
+# =================================
+# LOG FILES
+# =================================
 logs/
 *.log
-npm-debug.log*
 
-# Local storage
+# =================================
+# LOCAL STORAGE
+# =================================
 storage/*
 
-# Operating system
-.DS_Store
-Thumbs.db
-
-# IDE
+# =================================
+# EDITOR & IDE
+# =================================
 .vscode/
 .idea/
+
+# =================================
+# OPERATING SYSTEM
+# =================================
+.DS_Store
+Thumbs.db
+Desktop.ini
