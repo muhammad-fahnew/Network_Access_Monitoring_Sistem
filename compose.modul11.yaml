@@ -1,0 +1,6 @@
+services:
+  nams:
+    image: "${NAMS_IMAGE:?Tetapkan tag image NAMS untuk deployment}"
+    restart: unless-stopped
+    ports:
+      - "${NAMS_BIND_IP:-127.0.0.1}:${NAMS_HOST_PORT:-3000}:3000"
