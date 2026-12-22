@@ -1,0 +1,10 @@
+services:
+  nams:
+    image: ${NAMS_IMAGE:-nams:baseline-v1}
+    container_name: nams-modul9-service
+    restart: unless-stopped
+    ports:
+      - "${NAMS_BIND_IP:-127.0.0.1}:3000:3000"
+    environment:
+      - NODE_ENV=production
+      - APP_PORT=3000

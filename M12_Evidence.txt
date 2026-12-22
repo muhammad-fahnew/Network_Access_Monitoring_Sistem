@@ -1,0 +1,30 @@
+=== LISTENING PORTS ===
+Netid State  Recv-Q Send-Q   Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0              0.0.0.0:59559      0.0.0.0:*          
+udp   UNCONN 0      0              0.0.0.0:39427      0.0.0.0:*          
+udp   UNCONN 0      0              0.0.0.0:5353       0.0.0.0:*          
+udp   UNCONN 0      0                 [::]:40689         [::]:*          
+udp   UNCONN 0      0                 [::]:5353          [::]:*          
+tcp   LISTEN 0      4096         127.0.0.1:631        0.0.0.0:*          
+tcp   LISTEN 0      128            0.0.0.0:22         0.0.0.0:*          
+tcp   LISTEN 0      32             0.0.0.0:21         0.0.0.0:*          
+tcp   LISTEN 0      4096   192.168.242.130:3000       0.0.0.0:*          
+tcp   LISTEN 0      4096             [::1]:631           [::]:*          
+tcp   LISTEN 0      511                  *:80               *:*          
+tcp   LISTEN 0      128               [::]:22            [::]:*          
+tcp   LISTEN 0      511                  *:8080             *:*          
+
+=== DOCKER PS ===
+CONTAINER ID   IMAGE              COMMAND                  CREATED      STATUS         PORTS                            NAMES
+bf354d36b378   nams:baseline-v1   "docker-entrypoint.s…"   6 days ago   Up 2 minutes   192.168.242.130:3000->3000/tcp   nams-modul9-service
+
+=== USER DI DALAM CONTAINER ===
+uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
+
+=== CEK SECRET DI REPO ===
+.env.example:# Template konfigurasi, bukan nilai secret
+.gitignore:# ENVIRONMENT VARIABLES & SECRETS
+README.md:Jangan commit password, token, private key, file `.env`, atau database berisi
+docs/M05_Repository-Evidence.md:- [ ] Tidak ada credential, secret, private key, atau data sensitif dalam repository.
+
+=== HEALTH CHECK ===
