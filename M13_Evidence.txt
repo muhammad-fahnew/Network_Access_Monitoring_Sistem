@@ -1,0 +1,74 @@
+========================================================
+MODUL 13: FAILURE SIMULATION & RECOVERY (NAMS 0.1.0)
+Host Uji   : LAPTOP-ABA0B43E (Windows Git Bash / Node v24.14.1)
+Entry File : src/server.js
+========================================================
+
+--- 1. BASELINE (KONDISI NORMAL) ---
+Baseline Started At: 2026-12-26 02:50:54 UTC
+NAMS Process PID: 526
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sat, 26 Dec 2026 02:50:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"healthy","service":"NAMS","version":"0.1.0"}
+
+--- 2. SCENARIO 1: FORCED PROCESS CRASH (kill -9) ---
+Failure Injected At: 2026-12-26 02:50:57 UTC
+[Verifikasi Saat Down]
+HEALTH CHECK FAILED (Expected: Connection Refused / Service Down)
+
+[Proses Recovery Skenario 1]
+Recovery Started At : 2026-12-26 02:51:01 UTC
+Recovery Verified At: 2026-12-26 02:51:04 UTC
+New NAMS Process PID: 536
+Estimasi RTO        : 3 detik (Total Downtime: 7 detik)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sat, 26 Dec 2026 02:51:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"healthy","service":"NAMS","version":"0.1.0"}
+
+--- 3. SCENARIO 2: PORT CONFLICT / STARTUP FAILURE (EADDRINUSE) ---
+Conflict Injected At: 2026-12-26 02:51:04 UTC
+[Log Error Startup Failure]
+node:events:486
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use 0.0.0.0:3000
+    at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+    at listenInCluster (node:net:2005:12)
+    at node:net:2214:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1984:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '0.0.0.0',
+  port: 3000
+}
+
+Node.js v24.14.1
+
+[Verifikasi Layanan Tetap Sehat Setelah Insiden]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sat, 26 Dec 2026 02:51:06 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"healthy","service":"NAMS","version":"0.1.0"}
+
+--- 4. RECENT APPLICATION LOGS (nams.log) ---
+NAMS running on port 3000
+NAMS running on port 3000
