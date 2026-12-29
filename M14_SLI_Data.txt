@@ -1,0 +1,34 @@
+=== PENGUKURAN SLI MODUL 14 ===
+Timestamp UTC: Tue Dec 29 04:38:52 UTC 2026
+Endpoint: http://localhost:3000/health
+---
+req=1 code=200 time=0.001218s
+req=2 code=200 time=0.001290s
+req=3 code=200 time=0.001191s
+req=4 code=200 time=0.025288s
+req=5 code=200 time=0.001225s
+req=6 code=200 time=0.001226s
+req=7 code=200 time=0.001270s
+req=8 code=200 time=0.010961s
+req=9 code=200 time=0.001190s
+req=10 code=200 time=0.013388s
+req=11 code=200 time=0.023548s
+req=12 code=200 time=0.001303s
+req=13 code=200 time=0.001287s
+req=14 code=200 time=0.001308s
+req=15 code=200 time=0.022829s
+req=16 code=200 time=0.001253s
+req=17 code=200 time=0.026512s
+req=18 code=200 time=0.014599s
+req=19 code=200 time=0.001146s
+req=20 code=200 time=0.022199s
+req=21 code=200 time=0.001313s
+req=22 code=200 time=0.001270s
+req=23 code=200 time=0.001440s
+req=24 code=200 time=0.001140s
+req=25 code=200 time=0.001255s
+req=26 code=200 time=0.001222s
+req=27 code=200 time=0.001205s
+req=28 code=200 time=0.023161s
+req=29 code=200 time=0.001360s
+req=30 code=200 time=0.018965s
